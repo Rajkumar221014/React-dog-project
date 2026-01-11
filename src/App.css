@@ -251,7 +251,7 @@ main:has(#section-2 .title[img-title="opera"]:hover) #opera{
   font-size: 5rem;
   line-height:4.5rem;
   padding-top: 5rem;
-  padding-left: 1rem;
+  padding-left: 2rem;
   
  }
  #section-1  .bottom .right p{
@@ -281,6 +281,13 @@ padding-right: 2.5rem;
   
  }
  #section-3 .bottom .right .p2{
+  display: none;
+ }
+
+ #section-1 .first-line{
+  display: none;
+ }
+ #section-1 .second-line{
   display: none;
  }
 }
