@@ -1,0 +1,286 @@
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+html,body,#root{
+  width: 100%;
+  
+  background-color: black;
+  font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  color: white;
+}
+main{
+  position: relative;
+}
+section{
+  min-height: 100vh;
+
+  position: relative;
+  z-index: 2;
+}
+
+#canvas-elem::after{
+  content: "";
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+background-image:url(/public/background-1.png);
+ background-repeat: no-repeat;
+ background-size: cover;
+ transition: all 0.3s linear;
+}
+
+#section-1{
+
+  --gap:5rem;
+ 
+
+  nav{
+     position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2.5rem;
+    padding-top: 3.5rem;
+
+    .nav-elem:nth-child(2){
+      i{
+        color: red;
+      }
+    }
+    svg{
+      max-width: 5rem;
+      width: 100%;
+      height: 100%;
+    }
+  }
+  .middle{
+  display: flex;
+  gap:var(--gap);
+
+    .left,.right{
+      width: 50%;
+    }
+    .left{
+      display: flex;
+      justify-content: flex-end;
+      padding-block: 7rem;
+    }
+    h1{
+      font-size: 5rem;
+      line-height: 0.8;
+      text-align: right;
+    }
+  }
+  .bottom{
+    display: flex;
+    gap:var(--gap);
+
+    .left,.right{
+      width: 50%;
+    }
+    .right{
+      p{
+        line-height: 1.5;
+        font-weight: 200;
+      }
+    }
+  }
+
+  .first-line{
+    width: 35rem;
+    height: 1px;
+    background-color: rgba(255, 0, 0, 0.432);
+    position: absolute;
+    transform: rotate(45deg) translate(0, -17rem);
+  }
+  .second-line{
+       width: 10rem;
+    height: 1px;
+    background-color: rgba(255, 0, 0, 0.432);
+    position: absolute;
+    transform: rotate(135deg) ;
+    top: 28%;
+    right: 12%;
+  }
+}
+#section-2{
+  .titles{
+    display: flex;
+    flex-direction: column;
+    padding-left: 17rem;
+    padding-block: 10rem;
+  
+  .title{
+    display: flex;
+    gap: 4rem;
+    opacity: 0.4;
+    padding-block: 2rem;
+    transition: all 0.3s linear;
+    cursor: pointer;
+
+     h1{
+    font-size: 4.5rem;
+    font-weight: 100;
+    line-height: 1;
+  }
+    small{
+    margin-top: 0.6rem;
+    font-size: 0.5rem
+  }
+
+  }
+ 
+  .title:hover{
+    opacity: 1;
+  }
+
+}
+}
+main:has(#section-2 .title:hover) #canvas-elem::after{
+  opacity: 0;
+}
+.images{
+  position: fixed;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+
+  img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: all 0.3s linear;
+  }
+}
+
+main:has(#section-2 .title[img-title="tomorrowland"]:hover) #tomorrowland{
+  opacity: 1;
+  background-color: rgb(4, 5, 25);
+}
+
+main:has(#section-2 .title[img-title="navy-pier"]:hover) #navy-pier{
+  opacity: 1;
+  background-color: rgb(4, 5, 25);
+}
+main:has(#section-2 .title[img-title="chicago"]:hover) #chicago{
+  opacity: 1;
+  background-color: rgb(4, 5, 25);
+}
+
+main:has(#section-2 .title[img-title="phone"]:hover) #phone{
+  opacity: 1;
+  background-color: rgb(4, 5, 25);
+}
+
+main:has(#section-2 .title[img-title="kikk"]:hover) #kikk{
+  opacity: 1;
+  background-color: rgb(30, 29, 108);
+}
+
+main:has(#section-2 .title[img-title="kennedy"]:hover) #kennedy{
+  opacity: 1;
+  background-color: rgb(4, 5, 25);
+}
+
+main:has(#section-2 .title[img-title="opera"]:hover) #opera{
+  opacity: 1;
+  background-color:red;
+}
+
+#section-3{
+  padding-block: 10rem;
+  padding-inline: 10rem;
+
+  .top,.bottom{
+    display: flex;
+    width: 100%;
+  }
+  .left,.right{
+    width: 50% ;
+  }
+
+  .top,.left{
+    text-align: right;
+    padding-right: 5rem;
+
+    h3{
+      font-size: 2rem;
+    }
+  }
+  .bottom,.right{
+    display: flex;
+    gap: 2rem;
+    p{
+      opacity: 0.5;
+      font-weight: 200;
+      padding-top: 5rem;
+    }
+  }
+}
+
+@media (max-width:600px) {
+ #section-2 .titles{
+  padding-left: 2rem;
+ }
+ #section-2 .titles .title h1{
+  font-size: 1rem;
+ }
+ #section-1 nav svg{
+  max-width: 5rem;
+  width: 100%;
+  height: 100%;
+ }
+ #section-1 nav{
+  padding-top: 10px;
+  padding-left: 10px;
+  padding-right: 10px;
+  display: flex;
+  justify-content: space-between;
+ }
+ #section-1  .middle .left h1{
+  font-size: 5rem;
+  line-height:4.5rem;
+  padding-top: 5rem;
+  padding-left: 1rem;
+  
+ }
+ #section-1  .bottom .right p{
+  text-align: right;
+  padding-top: 3rem;
+  padding-right: 2rem;
+ }
+ #section-2 .titles{
+  padding-block: 1rem;
+ }
+ #section-3 .top .left h3{
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding-top: 3rem;
+  padding-left: 2rem;
+  font-size: 1.5rem;
+ }
+ #section-3 .bottom .right p{
+position: absolute;
+left: 0;
+padding-top: 7rem;
+padding-left: 7rem;
+padding-right: 2.5rem;
+
+  
+  
+ }
+ #section-3 .bottom .right .p2{
+  display: none;
+ }
+}
